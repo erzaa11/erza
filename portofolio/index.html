@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Portfolio</title>
+</head>
+<body>
+
+<h1>My Portfolio</h1>
+
+<h2>Projects</h2>
+<div id="repo-list"></div>
+
+<script>
+const username = "erzaa11";
+
+fetch("https://api.github.com/users/" + username + "/repos")
+.then(res => res.json())
+.then(data => {
+
+  document.getElementById("repo-list").innerHTML = "";
+
+  data.forEach(repo => {
+    document.getElementById("repo-list").innerHTML +=
+      "<div style='border:1px solid black;margin:10px;padding:10px'>" +
+      "<h3>" + repo.name + "</h3>" +
+      "<a href='" + repo.html_url + "' target='_blank'>Open</a>" +
+      "</div>";
+  });
+
+});
+
+</script>
+
+</body>
+</html>
